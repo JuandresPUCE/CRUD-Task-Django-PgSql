@@ -1,0 +1,38 @@
+py -m venv venv
+activa el entorno virtual
+
+
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+venv\Scripts\Activate.ps1
+activa el emtorno en powershell
+
+pip install django
+
+Version de django
+django-admin --version
+
+inicializar el proyecto de django
+django-admin startproject djnagocrud .
+
+Aplicacion de django
+python manage.py startapp taskCRUD
+
+#levantar pg
+docker compose -f pg.yml up -d
+
+#crear tablas
+pip install psycopg
+pip install psycopg2-binary
+#crear tablas sin sql desde django
+python manage.py makemigrations
+python manage.py migrate
+
+# correr server
+python manage.py runserver
+
+
+#librerias python
+pip frezee requirements.txt
+
+pip install -r requirements.txt
+

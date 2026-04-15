@@ -1,0 +1,1 @@
+SELECT * FROM public."taskCRUD_task";

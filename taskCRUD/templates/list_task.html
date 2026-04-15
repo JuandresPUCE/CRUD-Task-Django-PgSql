@@ -1,0 +1,27 @@
+<h1> listar tareas</h1>
+
+<!-- formulario para la lista de tareas -->
+<!-- form action="/tasks/new/" method="post"-->
+<form action="{% url 'create_task' %}" method="post">
+    <!-- Agrega el token CSRF para seguridad -->
+    {% csrf_token %}
+
+    <input type="text" name="title" placeholder="titulo...">
+    <textarea name="description" placeholder="descripcion..."></textarea>  
+    <button >Save</button>
+</form>
+
+<!-- muestra la lista de tareas -->
+ {% for task in tasks %}
+    <div>
+        <h2>{{ task.title }}</h2>
+        <p>{{ task.description }}</p>
+
+        <form action="{% url 'delete_task' task.id %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+ {% empty %}
+    <p>No hay tareas disponibles.</p>   
+ {% endfor %}
